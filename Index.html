@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>NASKYWA HEADTRICK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --verde:#00ff99;
+  --verde-escuro:#0b3d2a;
+  --fundo:#050f0b;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at top, #0f4d35, var(--fundo));
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* LOGIN */
+#login, #painel{
+  background:rgba(0,0,0,0.75);
+  border:1px solid var(--verde);
+  border-radius:14px;
+  padding:25px;
+  width:330px;
+  box-shadow:0 0 25px #00ff9955;
+}
+
+h1{
+  text-align:center;
+  color:var(--verde);
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin-bottom:12px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg, #00ff99, #00cc77);
+  color:#00331f;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.85;
+}
+
+.opcao{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:8px 0;
+}
+
+select, input[type=range]{
+  width:100%;
+}
+
+#painel{ display:none; }
+
+.status{
+  margin-top:12px;
+  text-align:center;
+  color:#7dffcc;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>NASKYWA HEADTRICK</h1>
+  <input id="user" placeholder="Usuário">
+  <input type="password" id="pass" placeholder="Senha">
+  <button onclick="login()">ENTRAR</button>
+  <div class="status" id="msg"></div>
+</div>
+
+<!-- PAINEL -->
+<div id="painel">
+  <h1>NASKYWA HEADTRICK</h1>
+
+  <div class="opcao"><input type="checkbox"> No Recoil</div>
+  <div class="opcao"><input type="checkbox"> Travar na Cabeça</div>
+  <div class="opcao"><input type="checkbox"> Mira Assistida</div>
+  <div class="opcao"><input type="checkbox"> HS Mira 2x</div>
+  <div class="opcao"><input type="checkbox"> Mira Full HS</div>
+  <div class="opcao"><input type="checkbox"> Estabilidade Avançada</div>
+
+  <select>
+    <option>Auxílio Inteligente</option>
+    <option>Precisão Balanceada</option>
+    <option>Controle Manual</option>
+  </select>
+
+  <p>Precisão: <span id="val">0</span></p>
+  <input type="range" min="0" max="100" oninput="val.innerText=this.value">
+
+  <button onclick="abrir()">ABRIR NO FREE FIRE</button>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+function login(){
+  const user = document.getElementById("user").value;
+  if(user === "naskywa1533"){
+    loginDiv.style.display="none";
+    painel.style.display="block";
+  }else{
+    msg.innerText="Usuário inválido";
+  }
+}
+
+function abrir(){
+  status.innerText="Simulação ativa... carregando interface 🎮";
+  setTimeout(()=>{
+    status.innerText="Interface pronta (simulação visual).";
+  },1500);
+}
+</script>
+
+</body>
+</html>
