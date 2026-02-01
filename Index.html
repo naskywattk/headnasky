@@ -6,139 +6,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-:root{
-  --verde:#00ff99;
-  --verde-escuro:#0b3d2a;
-  --fundo:#050f0b;
+/* ===== RESET ===== */
+* { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+/* ===== FUNDO VERDE CHUVA ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #00ff88, #001a0f 60%);
+  color: #caffea;
+  overflow: hidden;
 }
 
-*{
-  box-sizing:border-box;
-  font-family:Arial, Helvetica, sans-serif;
+/* ===== EFEITO CHUVA ===== */
+.rain span {
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  height: 20px;
+  background: #00ff88;
+  opacity: 0.6;
+  animation: rain linear infinite;
+}
+@keyframes rain {
+  to { transform: translateY(110vh); }
 }
 
-body{
-  margin:0;
-  background:radial-gradient(circle at top, #0f4d35, var(--fundo));
-  color:white;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
+/* ===== CONTAINER ===== */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 380px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 0 25px #00ff88;
 }
 
-/* LOGIN */
-#login, #painel{
-  background:rgba(0,0,0,0.75);
-  border:1px solid var(--verde);
-  border-radius:14px;
-  padding:25px;
-  width:330px;
-  box-shadow:0 0 25px #00ff9955;
+/* ===== TITULO ===== */
+h1 {
+  text-align: center;
+  color: #00ff88;
+  margin-bottom: 18px;
 }
 
-h1{
-  text-align:center;
-  color:var(--verde);
-  margin-bottom:20px;
+/* ===== LOGIN ===== */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
 }
 
-input{
-  width:100%;
-  padding:10px;
-  border-radius:8px;
-  border:none;
-  margin-bottom:12px;
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-button{
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:linear-gradient(90deg, #00ff99, #00cc77);
-  color:#00331f;
-  font-weight:bold;
-  cursor:pointer;
+/* ===== BOTÕES ===== */
+.btn-login {
+  background: linear-gradient(90deg, #00ff88, #00cc66);
+}
+.btn-ff {
+  margin-top: 15px;
+  background: linear-gradient(90deg, #00cc66, #00994d);
+  color: #001a0f;
+  font-size: 15px;
 }
 
-button:hover{
-  opacity:.85;
+/* ===== PAINEL ===== */
+.panel {
+  display: none;
 }
 
-.opcao{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:8px 0;
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
 }
 
-select, input[type=range]{
-  width:100%;
+/* ===== SWITCH ===== */
+.switch {
+  width: 46px;
+  height: 24px;
+  background: #003d26;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+}
+.switch::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: #00ff88;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  transition: 0.3s;
+}
+.switch.active {
+  background: #00ff88;
+}
+.switch.active::after {
+  left: 24px;
+  background: #003d26;
 }
 
-#painel{ display:none; }
-
-.status{
-  margin-top:12px;
-  text-align:center;
-  color:#7dffcc;
-  font-size:14px;
+/* ===== SLIDER ===== */
+input[type=range] {
+  width: 100%;
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<div id="login">
-  <h1>NASKYWA HEADTRICK</h1>
-  <input id="user" placeholder="Usuário">
-  <input type="password" id="pass" placeholder="Senha">
-  <button onclick="login()">ENTRAR</button>
-  <div class="status" id="msg"></div>
-</div>
+<!-- EFEITO CHUVA -->
+<div class="rain" id="rain"></div>
 
-<!-- PAINEL -->
-<div id="painel">
-  <h1>NASKYWA HEADTRICK</h1>
+<div class="container">
 
-  <div class="opcao"><input type="checkbox"> No Recoil</div>
-  <div class="opcao"><input type="checkbox"> Travar na Cabeça</div>
-  <div class="opcao"><input type="checkbox"> Mira Assistida</div>
-  <div class="opcao"><input type="checkbox"> HS Mira 2x</div>
-  <div class="opcao"><input type="checkbox"> Mira Full HS</div>
-  <div class="opcao"><input type="checkbox"> Estabilidade Avançada</div>
+  <!-- LOGIN -->
+  <div id="login">
+    <h1>NASKYWA HEADTRICK</h1>
+    <input id="user" placeholder="Usuário">
+    <input id="pass" type="password" placeholder="Senha">
+    <button class="btn-login" onclick="login()">ENTRAR</button>
+  </div>
 
-  <select>
-    <option>Auxílio Inteligente</option>
-    <option>Precisão Balanceada</option>
-    <option>Controle Manual</option>
-  </select>
+  <!-- PAINEL -->
+  <div class="panel" id="panel">
+    <h1>NASKYWA HEADTRICK</h1>
 
-  <p>Precisão: <span id="val">0</span></p>
-  <input type="range" min="0" max="100" oninput="val.innerText=this.value">
+    <div class="option"><span>No Recoil</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="option"><span>Travar na Cabeça</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="option"><span>Mira Assist</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="option"><span>HS Mira 2x</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="option"><span>Mira Full HS</span><div class="switch" onclick="toggle(this)"></div></div>
 
-  <button onclick="abrir()">ABRIR NO FREE FIRE</button>
-  <div class="status" id="status"></div>
+    <p>Precisão</p>
+    <input type="range" min="0" max="100" value="0">
+
+    <button class="btn-ff" onclick="abrirFF()">ABRIR NO FREE FIRE</button>
+  </div>
+
 </div>
 
 <script>
-function login(){
-  const user = document.getElementById("user").value;
-  if(user === "naskywa1533"){
-    loginDiv.style.display="none";
-    painel.style.display="block";
-  }else{
-    msg.innerText="Usuário inválido";
+/* ===== LOGIN ===== */
+function login() {
+  const u = document.getElementById("user").value;
+  const p = document.getElementById("pass").value;
+
+  if (u === "naskywa0" && p === "0") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+  } else {
+    alert("Usuário ou senha incorretos");
   }
 }
 
-function abrir(){
-  status.innerText="Simulação ativa... carregando interface 🎮";
-  setTimeout(()=>{
-    status.innerText="Interface pronta (simulação visual).";
-  },1500);
+/* ===== SWITCH UI ===== */
+function toggle(el) {
+  el.classList.toggle("active");
+}
+
+/* ===== ABRIR FREE FIRE MAX ===== */
+function abrirFF() {
+  // Android (Free Fire MAX)
+  window.location.href = "intent://com.dts.freefiremax/#Intent;scheme=android-app;end";
+}
+
+/* ===== GERAR CHUVA ===== */
+const rain = document.getElementById("rain");
+for (let i = 0; i < 80; i++) {
+  const drop = document.createElement("span");
+  drop.style.left = Math.random() * 100 + "vw";
+  drop.style.animationDuration = (0.5 + Math.random()) + "s";
+  drop.style.animationDelay = Math.random() + "s";
+  rain.appendChild(drop);
 }
 </script>
 
